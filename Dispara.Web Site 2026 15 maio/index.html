@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dispara Web — Sites Profissionais que Convertem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FF5C00;
+    --orange-mid: #FF7A28;
+    --orange-light: #FFB380;
+    --black: #0A0A0A;
+    --near-black: #111111;
+    --dark: #1A1A1A;
+    --mid: #2E2E2E;
+    --muted: #6B6B6B;
+    --light-muted: #A0A0A0;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(0,0,0,0.07);
+    --white: #FFFFFF;
+    --off-white: #F8F7F5;
+    --surface: #F2F1EE;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.1);
+    --grad-orange: linear-gradient(135deg, #FF5C00 0%, #FF9A4D 100%);
+    --grad-hero: linear-gradient(135deg, #FF5C00 0%, #FF7A28 50%, #FFAA6B 100%);
+    --shadow-orange: 0 0 60px rgba(255,92,0,0.3);
+    --shadow-card: 0 4px 40px rgba(0,0,0,0.08);
+    --shadow-float: 0 20px 60px rgba(0,0,0,0.12);
+    --r: 16px;
+    --r-lg: 24px;
+    --r-xl: 32px;
+  }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── CANVAS PARTICLES ── */
+  #particles-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(248,247,245,0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border-light);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform, box-shadow;
+  }
+  nav.scrolled {
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+    background: rgba(248,247,245,0.96);
+  }
+  .nav-logo {
+    display: flex; align-items: center;
+    text-decoration: none;
+  }
+  .nav-logo img {
+    height: 128px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta {
+    background: var(--black);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    transition: background 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  }
+  .nav-cta:hover { background: var(--orange) !important; transform: translateY(-2px) scale(1.03) !important; box-shadow: 0 8px 24px rgba(255,92,0,0.35) !important; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,92,0,0.08);
+    border: 1px solid rgba(255,92,0,0.2);
+    color: var(--orange);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 .grad-text {
+    background: var(--grad-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--black);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: none; cursor: pointer;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .btn-primary:hover {
+    background: var(--orange);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(255,92,0,0.45);
+  }
+  .btn-primary .arrow { transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .btn-primary:hover .arrow { transform: translateX(6px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--black);
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1.5px solid rgba(0,0,0,0.15);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+    transform: translateY(-3px);
+    background: rgba(255,92,0,0.04);
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px;
+    margin-top: 52px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border-light);
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-number span { color: var(--orange); }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--light-muted);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    animation: fadeLeft 0.9s 0.2s ease both;
+  }
+
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(48px) scale(0.97); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+
+  .browser-mockup {
+    background: var(--white);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-float), 0 0 0 1px var(--border-light);
+    overflow: hidden;
+    position: relative;
+    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg);
+    transition: transform 0.5s ease;
+  }
+  .browser-mockup:hover {
+    transform: perspective(1200px) rotateY(-3deg) rotateX(1deg) translateY(-4px);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.18), 0 0 0 1px var(--border-light);
+  }
+  .browser-bar {
+    background: #F0EFed;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .browser-dots span {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+  .browser-dots span:nth-child(1) { background: #FF5F57; }
+  .browser-dots span:nth-child(2) { background: #FEBC2E; }
+  .browser-dots span:nth-child(3) { background: #28C840; }
+  .browser-url {
+    flex: 1;
+    background: var(--white);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--border-light);
+  }
+  .browser-screen {
+    height: 320px;
+    background: linear-gradient(160deg, #0A0A0A 0%, #1A1A1A 100%);
+    position: relative; overflow: hidden;
+  }
+  .screen-hero-content {
+    padding: 32px;
+    position: relative; z-index: 2;
+  }
+  .screen-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 40px;
+  }
+  .screen-logo {
+    width: 60px; height: 8px;
+    background: var(--grad-orange);
+    border-radius: 4px;
+  }
+  .screen-nav-links {
+    display: flex; gap: 12px;
+  }
+  .screen-nav-links span {
+    width: 28px; height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+  }
+  .screen-heading {
+    width: 70%;
+    height: 16px;
+    background: var(--white);
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .screen-heading.sm {
+    width: 50%; height: 12px;
+    background: rgba(255,255,255,0.4);
+  }
+  .screen-btn {
+    margin-top: 24px;
+    display: inline-block;
+    padding: 10px 24px;
+    background: var(--grad-orange);
+    border-radius: 100px;
+    font-size: 0.65rem;
+    color: white;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .screen-glow {
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,92,0,0.3) 0%, transparent 70%);
+    top: -50px; right: -50px;
+    border-radius: 50%;
+  }
+  .screen-grid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, rgba(255,92,0,0.05), transparent);
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-float);
+    border: 1px solid var(--border-light);
+    animation: float 4s ease-in-out infinite;
+    z-index: 10;
+  }
+  .float-card:nth-child(2) { animation-delay: -2s; }
+  .float-card:nth-child(3) { animation-delay: -1s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-8px) rotate(0.3deg); }
+    66% { transform: translateY(-4px) rotate(-0.2deg); }
+  }
+
+  .fc-top {
+    top: -24px; right: -20px;
+  }
+  .fc-bottom {
+    bottom: -20px; left: -20px;
+  }
+  .fc-mid {
+    top: 50%; right: -32px;
+    transform: translateY(-50%);
+  }
+
+  .fc-label {
+    font-size: 0.68rem;
+    color: var(--light-muted);
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .fc-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.02em;
+  }
+  .fc-value.orange { color: var(--orange); }
+  .fc-stars { color: #FFB800; font-size: 0.8rem; margin-top: 2px; }
+  .fc-rating { display: flex; align-items: center; gap: 4px; }
+  .fc-rating-num {
+    font-weight: 700; font-size: 0.85rem; color: var(--black);
+  }
+
+  .fc-conversion {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fc-icon {
+    width: 32px; height: 32px;
+    background: var(--grad-orange);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--black);
+    padding: 20px 0;
+    overflow: hidden;
+    position: relative; z-index: 1;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 28s linear infinite;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 0 40px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SHARED LAYOUT ── */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 2px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+  .section-title .grad-text {
+    background: var(--grad-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 540px;
+    font-weight: 400;
+  }
+
+  /* ── BENEFITS ── */
+  .benefits {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--border-light);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+  }
+  .benefit-card {
+    background: var(--white);
+    padding: 36px 28px;
+    transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grad-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .benefit-card:hover::before { transform: scaleX(1); }
+  .benefit-card:hover {
+    background: var(--off-white);
+    transform: translateY(-2px);
+    z-index: 2;
+    box-shadow: var(--shadow-float);
+  }
+  .benefit-icon {
+    width: 48px; height: 48px;
+    background: var(--off-white);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .benefit-card:hover .benefit-icon {
+    background: rgba(255,92,0,0.1);
+    transform: scale(1.1);
+  }
+  .benefit-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .benefit-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio {
+    padding: 100px 0;
+    background: var(--off-white);
+  }
+  .portfolio-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 52px;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .portfolio-card {
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    group: true;
+  }
+  .portfolio-card:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: var(--shadow-float), 0 0 0 1px rgba(255,92,0,0.08);
+  }
+  .portfolio-card.large {
+    grid-column: span 2;
+  }
+  .portfolio-thumb {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portfolio-card.large .portfolio-thumb { height: 280px; }
+  .portfolio-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.3s;
+  }
+  .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-overlay-btn {
+    background: var(--white);
+    color: var(--black);
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transform: translateY(10px);
+    transition: transform 0.3s;
+  }
+  .portfolio-card:hover .portfolio-overlay-btn { transform: translateY(0); }
+  .portfolio-meta {
+    padding: 20px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .portfolio-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+  .portfolio-type {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .portfolio-tag {
+    background: var(--off-white);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Portfolio Thumb Designs */
+  .thumb-restaurante {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D1B00 100%);
+  }
+  .thumb-clinica {
+    background: linear-gradient(135deg, #E8F4FD 0%, #DBEEFF 100%);
+  }
+  .thumb-barbearia {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1C1C1C 100%);
+  }
+  .thumb-ecommerce {
+    background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 100%);
+  }
+  .thumb-advogado {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+  }
+  .thumb-academia {
+    background: linear-gradient(135deg, #0D0D0D 0%, #FF5C00 100%);
+  }
+  .thumb-corp {
+    background: linear-gradient(135deg, #F8F7F5 0%, #EBEBEB 100%);
+  }
+
+  .thumb-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+
+  .mock-site {
+    width: 90%; max-width: 320px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .mock-site.light {
+    background: rgba(255,255,255,0.9);
+    border-color: rgba(0,0,0,0.08);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .mock-nav-bar {
+    height: 28px;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; padding: 0 10px; gap: 6px;
+  }
+  .mock-nav-bar.light-bar {
+    background: rgba(0,0,0,0.02);
+    border-bottom-color: rgba(0,0,0,0.06);
+  }
+  .mock-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .mock-dot.red { background: #FF5F57; }
+  .mock-dot.yellow { background: #FEBC2E; }
+  .mock-dot.green { background: #28C840; }
+  .mock-content { padding: 16px; }
+  .mock-bar {
+    height: 6px; border-radius: 3px; margin-bottom: 8px;
+  }
+  .mock-bar.w100 { width: 100%; background: rgba(255,255,255,0.2); }
+  .mock-bar.w70 { width: 70%; background: rgba(255,255,255,0.12); }
+  .mock-bar.w50 { width: 50%; background: rgba(255,255,255,0.08); }
+  .mock-bar.accent { background: var(--orange); width: 40%; height: 24px; border-radius: 100px; margin-top: 12px; }
+  .mock-bar.dark { background: rgba(0,0,0,0.12); }
+  .mock-bar.dark.w100 { background: rgba(0,0,0,0.12); }
+  .mock-bar.dark.w70 { background: rgba(0,0,0,0.08); }
+  .mock-bar.accent-dark { background: var(--orange); width: 40%; height: 20px; border-radius: 100px; margin-top: 10px; }
+
+  /* ── WHY US ── */
+  .why-us {
+    padding: 100px 0;
+    background: var(--black);
+    overflow: hidden;
+  }
+  .why-us .section-title { color: var(--white); }
+  .why-us .section-sub { color: rgba(255,255,255,0.5); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: center;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 4px; }
+  .why-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 24px;
+    border-radius: var(--r);
+    cursor: default;
+    transition: background 0.2s;
+  }
+  .why-item:hover { background: rgba(255,255,255,0.04); }
+  .why-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .why-text-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .why-text-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+  }
+  .why-visual {
+    position: relative;
+  }
+  .why-card-main {
+    background: var(--dark);
+    border-radius: var(--r-xl);
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+  }
+  .why-card-glow {
+    position: absolute;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(255,92,0,0.2) 0%, transparent 70%);
+    top: -50px; right: -50px;
+    border-radius: 50%;
+  }
+  .why-metrics {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .why-metric {
+    background: rgba(255,255,255,0.04);
+    border-radius: var(--r);
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .why-metric-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .why-metric-num .accent { color: var(--orange); }
+  .why-metric-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+  .why-bar-wrap { margin-top: 24px; }
+  .why-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .why-bar-track {
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .why-bar-fill {
+    height: 100%;
+    background: var(--grad-orange);
+    border-radius: 3px;
+    width: 0;
+    transition: width 1s ease;
+  }
+
+  /* ── LANDING PAGE SECTION ── */
+  .lp-section {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .lp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .lp-features {
+    display: flex; flex-direction: column; gap: 24px;
+    margin-top: 40px;
+  }
+  .lp-feature {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .lp-feature-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,92,0,0.08);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,92,0,0.15);
+  }
+  .lp-feature-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 4px;
+  }
+  .lp-feature-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .lp-mockup {
+    position: relative;
+  }
+  .phone-mockup {
+    width: 260px;
+    margin: 0 auto;
+    background: var(--black);
+    border-radius: 36px;
+    padding: 10px;
+    box-shadow: var(--shadow-float), 0 0 0 1px rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .phone-screen {
+    background: var(--off-white);
+    border-radius: 28px;
+    overflow: hidden;
+    height: 480px;
+    position: relative;
+  }
+  .phone-lp-hero {
+    background: var(--black);
+    padding: 24px 20px 28px;
+    position: relative; overflow: hidden;
+  }
+  .phone-lp-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,92,0,0.3), transparent);
+    top: -80px; right: -60px;
+    border-radius: 50%;
+  }
+  .phone-lp-badge {
+    display: inline-block;
+    background: rgba(255,92,0,0.15);
+    border: 1px solid rgba(255,92,0,0.3);
+    color: var(--orange);
+    font-size: 0.55rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .phone-lp-h {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .phone-lp-sub {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .phone-lp-cta {
+    display: flex; gap: 8px;
+  }
+  .phone-btn {
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .phone-btn.orange { background: var(--orange); color: white; }
+  .phone-btn.ghost {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+  }
+  .phone-lp-body { padding: 16px; }
+  .phone-body-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-light);
+  }
+  .phone-body-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phone-input {
+    height: 28px;
+    background: var(--off-white);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border-light);
+  }
+  .phone-submit {
+    height: 32px;
+    background: var(--grad-orange);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 8px;
+    font-size: 0.65rem;
+    color: white;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .phone-wa-btn {
+    background: #25D366;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.65rem;
+    color: white;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .wa-icon { font-size: 1rem; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 100px 0;
+    background: var(--off-white);
+    overflow: hidden;
+  }
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .testimonials-header .section-label {
+    justify-content: center;
+  }
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .test-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 28px;
+    border: 1px solid var(--border-light);
+    transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative; overflow: hidden;
+  }
+  .test-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px; right: 20px;
+    font-size: 8rem;
+    font-family: 'Syne', sans-serif;
+    color: rgba(255,92,0,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .test-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-float);
+  }
+  .test-stars {
+    color: #FFB800; font-size: 0.9rem;
+    margin-bottom: 16px; letter-spacing: 2px;
+  }
+  .test-text {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .test-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .test-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .test-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+  .test-company {
+    font-size: 0.75rem;
+    color: var(--light-muted);
+  }
+
+  /* Social proof bar */
+  .proof-bar {
+    background: var(--white);
+    border-radius: var(--r-xl);
+    padding: 32px 48px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border: 1px solid var(--border-light);
+    gap: 20px;
+  }
+  .proof-item {
+    text-align: center;
+  }
+  .proof-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--black);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .proof-num .orange { color: var(--orange); }
+  .proof-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .proof-divider {
+    width: 1px; height: 48px;
+    background: var(--border-light);
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    padding: 120px 48px;
+    background: var(--black);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-glow-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,92,0,0.15) 0%, transparent 70%);
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cta-glow-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,92,0,0.1) 0%, transparent 70%);
+    bottom: -100px; right: 10%;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cta-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,92,0,0.1);
+    border: 1px solid rgba(255,92,0,0.25);
+    color: var(--orange);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 6px 16px; border-radius: 100px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .cta-final h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    max-width: 700px;
+    margin-left: auto; margin-right: auto;
+  }
+  .cta-final h2 .grad-text {
+    background: var(--grad-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+  .cta-buttons {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn-orange {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--grad-orange);
+    color: var(--white);
+    padding: 18px 40px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 40px rgba(255,92,0,0.4);
+  }
+  .btn-orange:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(255,92,0,0.5);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.8);
+    padding: 18px 40px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 1px solid rgba(255,255,255,0.12); cursor: pointer;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+  }
+  .cta-trust {
+    display: flex; align-items: center; justify-content: center; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .trust-item svg { width: 16px; height: 16px; opacity: 0.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    padding: 60px 48px 32px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; margin-bottom: 16px;
+  }
+  .footer-desc {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 260px;
+  }
+  .footer-social {
+    display: flex; gap: 12px;
+  }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .social-btn:hover {
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+    transform: translateY(-2px);
+  }
+  .footer-col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    display: flex; flex-direction: column; gap: 12px;
+    list-style: none;
+  }
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.35);
+    transition: color 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+  }
+  .footer-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,92,0,0.08);
+    border: 1px solid rgba(255,92,0,0.15);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    color: rgba(255,92,0,0.7);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.12s; }
+  .reveal-delay-2 { transition-delay: 0.24s; }
+  .reveal-delay-3 { transition-delay: 0.36s; }
+  .reveal-delay-4 { transition-delay: 0.48s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 80px; }
+    .hero-visual { display: none; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-card.large { grid-column: span 2; }
+    .why-grid { grid-template-columns: 1fr; }
+    .lp-grid { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    .proof-bar { flex-wrap: wrap; gap: 24px; }
+    .proof-divider { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-card.large { grid-column: span 1; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .cta-final { padding: 80px 24px; }
+    footer { padding: 48px 24px 24px; }
+  }
+
+  /* ── TEXT ANIMATIONS ── */
+  .typewriter-wrap {
+    display: inline-block;
+    position: relative;
+  }
+  .word-cycle {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .word-cycle .word {
+    display: block;
+    animation: wordSlide 9s infinite;
+  }
+  @keyframes wordSlide {
+    0%, 28% { transform: translateY(0); opacity: 1; }
+    33%, 66% { transform: translateY(-110%); opacity: 0; }
+    100% { transform: translateY(-110%); opacity: 0; }
+  }
+  .word-cycle .word:nth-child(2) {
+    animation-delay: 3s;
+    transform: translateY(110%);
+    animation-name: wordSlide2;
+  }
+  .word-cycle .word:nth-child(3) {
+    animation-delay: 6s;
+    transform: translateY(110%);
+    animation-name: wordSlide2;
+  }
+  @keyframes wordSlide2 {
+    0%, 5% { transform: translateY(110%); opacity: 0; }
+    10%, 38% { transform: translateY(0); opacity: 1; }
+    43%, 100% { transform: translateY(-110%); opacity: 0; }
+  }
+
+  /* Animated underline on grad text */
+  .grad-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Letter by letter reveal */
+  .char-reveal span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: charIn 0.5s ease forwards;
+  }
+  @keyframes charIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating badge animation */
+  .hero-badge {
+    animation: badgePop 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes badgePop {
+    from { opacity: 0; transform: scale(0.8) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Glitch/shimmer on stat numbers */
+  .stat-number {
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-number::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,92,0,0.15), transparent);
+    animation: shimmer 3s 1.5s infinite;
+  }
+  @keyframes shimmer {
+    from { left: -60%; }
+    to { left: 120%; }
+  }
+
+  /* Section title slide-in */
+  .section-title {
+    overflow: visible;
+  }
+
+  /* Hover underline links */
+  .nav-links a {
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--orange);
+    transition: width 0.25s ease;
+    border-radius: 1px;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Pulsing CTA button */
+  .btn-orange {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-orange::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.25), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-orange:hover::before { opacity: 1; }
+
+  /* Marquee pause on hover */
+  .marquee-section:hover .marquee-track { animation-play-state: paused; }
+
+  /* Card number counter animated */
+  .proof-num, .stat-number, .why-metric-num {
+    transition: color 0.3s;
+  }
+
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+  /* ── NAV HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--black); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  @media (max-width: 1024px) { .hamburger { display: flex; } }
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Dispara Web" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#beneficios">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="https://wa.me/5511994878379" class="nav-cta">Solicitar orçamento →</a></li>
+  </ul>
+  <div class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--off-white); padding-top: 0;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Agência digital premium · Brasil
+      </div>
+      <h1 id="hero-title">
+        Seu negócio merece um site que<br>
+        <span class="grad-text" id="cycling-word">vende por você.</span>
+      </h1>
+      <p class="hero-sub">
+        Criamos sites profissionais, landing pages de alta conversão e presença digital que transforma visitantes em clientes. Design que impõe respeito.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5511994878379" class="btn-primary">
+          Solicitar orçamento grátis
+          <span class="arrow">→</span>
+        </a>
+        <a href="https://wa.me/5511994878379" class="btn-outline">
+          Ver projetos
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">+120<span>.</span></div>
+          <div class="stat-label">Projetos entregues</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">98<span>%</span></div>
+          <div class="stat-label">Taxa de satisfação</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+40<span>.</span></div>
+          <div class="stat-label">Empresas atendidas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">disparaweb.com.br/projeto-premium</div>
+        </div>
+        <div class="browser-screen">
+          <div class="screen-glow"></div>
+          <div class="screen-grid"></div>
+          <div class="screen-hero-content">
+            <div class="screen-nav">
+              <div class="screen-logo"></div>
+              <div class="screen-nav-links">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="screen-heading"></div>
+            <div class="screen-heading sm"></div>
+            <div class="screen-btn">Saiba mais →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating cards -->
+      <div class="float-card fc-top">
+        <div class="fc-label">Taxa de conversão</div>
+        <div class="fc-value orange">+340%</div>
+      </div>
+
+      <div class="float-card fc-bottom">
+        <div class="fc-rating">
+          <div class="fc-stars">★★★★★</div>
+          <div class="fc-rating-num">5.0</div>
+        </div>
+        <div class="fc-label" style="margin-top:4px">Avaliação dos clientes</div>
+      </div>
+
+      <div class="float-card fc-mid">
+        <div class="fc-conversion">
+          <div class="fc-icon">⚡</div>
+          <div>
+            <div class="fc-label">Entrega</div>
+            <div class="fc-value" style="font-size:0.9rem">7–14 dias</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span class="marquee-dot"></span>Sites Profissionais</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Landing Pages</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Alta Conversão</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Design Premium</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>SEO Otimizado</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Mobile First</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Carregamento Rápido</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Identidade Digital</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Sites Profissionais</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Landing Pages</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Alta Conversão</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Design Premium</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>SEO Otimizado</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Mobile First</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Carregamento Rápido</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Identidade Digital</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="beneficios">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Por que a Dispara Web</div>
+      <h2 class="section-title">Tudo que seu site precisa<br>para <span class="grad-text">gerar resultados reais.</span></h2>
+      <p class="section-sub">Cada detalhe é pensado para converter visitantes em clientes e elevar sua marca a outro nível.</p>
+    </div>
+
+    <div class="benefits-grid reveal reveal-delay-1">
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-title">Carregamento ultrarrápido</div>
+        <div class="benefit-desc">Sites otimizados com score 90+ no PageSpeed. Performance que o Google ama e o cliente também.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📱</div>
+        <div class="benefit-title">100% responsivo</div>
+        <div class="benefit-desc">Design perfeito em qualquer dispositivo. Celular, tablet ou desktop — sua marca impõe respeito em todos.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎯</div>
+        <div class="benefit-title">Focado em conversão</div>
+        <div class="benefit-desc">Estrutura estratégica, CTAs no lugar certo e copy persuasivo para transformar visitas em clientes.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔍</div>
+        <div class="benefit-title">SEO otimizado</div>
+        <div class="benefit-desc">Seu site preparado para ranquear no Google e aparecer quando seus clientes mais precisam de você.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">✨</div>
+        <div class="benefit-title">Design premium</div>
+        <div class="benefit-desc">Visual moderno, profissional e único que diferencia sua empresa de toda a concorrência local.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🛡️</div>
+        <div class="benefit-title">Credibilidade instantânea</div>
+        <div class="benefit-desc">Um site bem feito passa segurança e confiança. Clientes decidem em segundos — faça valer cada um.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💬</div>
+        <div class="benefit-title">Integração WhatsApp</div>
+        <div class="benefit-desc">Botão de WhatsApp estratégico que converte visitas em conversas e conversas em vendas.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🚀</div>
+        <div class="benefit-title">Entrega em 7–14 dias</div>
+        <div class="benefit-desc">Processo ágil e eficiente. Você recebe um site completo e profissional em tempo recorde.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="portfolio-header reveal">
+      <div>
+        <div class="section-label">Portfólio</div>
+        <h2 class="section-title">Projetos que fazem<br><span class="grad-text">clientes voltarem.</span></h2>
+      </div>
+      <a href="https://wa.me/5511994878379?text=Ol%C3%A1%2C%20quero%20ver%20os%20projetos%20da%20Dispara%20Web!" class="btn-outline">Ver projetos no WhatsApp →</a>
+    </div>
+
+    <div class="portfolio-grid reveal">
+
+      <!-- Restaurante - large -->
+      <div class="portfolio-card large">
+        <div class="portfolio-thumb thumb-restaurante">
+          <div class="thumb-inner">
+            <div class="mock-site">
+              <div class="mock-nav-bar">
+                <div class="mock-dot red"></div>
+                <div class="mock-dot yellow"></div>
+                <div class="mock-dot green"></div>
+              </div>
+              <div class="mock-content">
+                <div class="mock-bar w100" style="height:14px;background:rgba(255,92,0,0.8);border-radius:4px;margin-bottom:12px;width:55%;"></div>
+                <div class="mock-bar w100"></div>
+                <div class="mock-bar w70"></div>
+                <div class="mock-bar accent"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-overlay">
+            <a href="https://wa.me/5511994878379?text=Ol%C3%A1!%20Vi%20o%20projeto%20do%20restaurante%20no%20portf%C3%B3lio%20e%20quero%20um%20site%20assim%20pro%20meu%20negócio!%20🍽️" class="portfolio-overlay-btn" style="text-decoration:none;display:inline-block;">💬 Quero um pro meu restaurante →</a>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div>
+            <div class="portfolio-name">Bella Vista Ristorante</div>
+            <div class="portfolio-type">Restaurante italiano premium</div>
+          </div>
+          <div class="portfolio-tag">Site institucional</div>
+        </div>
+      </div>
+
+      <!-- Clínica -->
+      <div class="portfolio-card">
+        <div class="portfolio-thumb thumb-clinica">
+          <div class="thumb-inner">
+            <div class="mock-site light">
+              <div class="mock-nav-bar light-bar">
+                <div class="mock-dot red"></div>
+                <div class="mock-dot yellow"></div>
+                <div class="mock-dot green"></div>
+              </div>
+              <div class="mock-content">
+                <div class="mock-bar dark w100" style="background:rgba(14,90,200,0.25);height:10px;"></div>
+                <div class="mock-bar dark w70" style="height:6px;margin-top:8px;"></div>
+                <div class="mock-bar dark w50" style="height:6px;"></div>
+                <div style="height:20px;background:rgba(14,90,200,0.7);border-radius:100px;margin-top:12px;width:45%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-overlay">
+            <a href="https://wa.me/5511994878379?text=Ol%C3%A1!%20Vi%20o%20projeto%20da%20cl%C3%ADnica%20no%20portf%C3%B3lio%20e%20quero%20um%20site%20assim%20pra%20minha%20cl%C3%ADnica!%20🏥" class="portfolio-overlay-btn" style="text-decoration:none;display:inline-block;">💬 Quero um pra minha clínica →</a>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div>
+            <div class="portfolio-name">Clínica Vida Plena</div>
+            <div class="portfolio-type">Clínica médica e estética</div>
+          </div>
+          <div class="portfolio-tag">Landing page</div>
+        </div>
+      </div>
+
+      <!-- Barbearia -->
+      <div class="portfolio-card">
+        <div class="portfolio-thumb thumb-barbearia">
+          <div class="thumb-inner">
+            <div class="mock-site">
+              <div class="mock-nav-bar">
+                <div class="mock-dot red"></div>
+                <div class="mock-dot yellow"></div>
+                <div class="mock-dot green"></div>
+              </div>
+              <div class="mock-content">
+                <div class="mock-bar w100" style="height:12px;background:rgba(200,160,60,0.8);width:60%;border-radius:4px;margin-bottom:10px;"></div>
+                <div class="mock-bar w70"></div>
+                <div class="mock-bar w50"></div>
+                <div class="mock-bar accent" style="background:rgba(200,160,60,0.9);"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-overlay">
+            <a href="https://wa.me/5511994878379?text=Ol%C3%A1!%20Vi%20o%20projeto%20da%20barbearia%20no%20portf%C3%B3lio%20e%20quero%20um%20site%20assim%20pra%20minha%20barbearia!%20✂️" class="portfolio-overlay-btn" style="text-decoration:none;display:inline-block;">💬 Quero um pra minha barbearia →</a>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div>
+            <div class="portfolio-name">Baron Barber Shop</div>
+            <div class="portfolio-type">Barbearia premium</div>
+          </div>
+          <div class="portfolio-tag">Site + agendamento</div>
+        </div>
+      </div>
+
+      <!-- Ecommerce - large -->
+      <div class="portfolio-card large">
+        <div class="portfolio-thumb thumb-ecommerce">
+          <div class="thumb-inner">
+            <div class="mock-site light" style="background:white;">
+              <div class="mock-nav-bar light-bar">
+                <div class="mock-dot red"></div>
+                <div class="mock-dot yellow"></div>
+                <div class="mock-dot green"></div>
+              </div>
+              <div class="mock-content" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="background:var(--off-white);border-radius:6px;height:60px;"></div>
+                <div style="background:var(--off-white);border-radius:6px;height:60px;"></div>
+                <div style="background:var(--off-white);border-radius:6px;height:60px;"></div>
+                <div style="background:rgba(255,92,0,0.15);border-radius:6px;height:60px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-overlay">
+            <a href="https://wa.me/5511994878379?text=Ol%C3%A1!%20Vi%20o%20projeto%20da%20loja%20virtual%20no%20portf%C3%B3lio%20e%20quero%20uma%20loja%20online%20assim%20pra%20mim!%20🛍️" class="portfolio-overlay-btn" style="text-decoration:none;display:inline-block;">💬 Quero uma loja assim →</a>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div>
+            <div class="portfolio-name">Modera Store</div>
+            <div class="portfolio-type">E-commerce de moda feminina</div>
+          </div>
+          <div class="portfolio-tag">Loja virtual</div>
+        </div>
+      </div>
+
+      <!-- Advogado -->
+      <div class="portfolio-card">
+        <div class="portfolio-thumb thumb-advogado">
+          <div class="thumb-inner">
+            <div class="mock-site">
+              <div class="mock-nav-bar">
+                <div class="mock-dot red"></div>
+                <div class="mock-dot yellow"></div>
+                <div class="mock-dot green"></div>
+              </div>
+              <div class="mock-content">
+                <div class="mock-bar w100" style="height:10px;background:rgba(200,180,100,0.7);width:70%;margin-bottom:10px;"></div>
+                <div class="mock-bar w100"></div>
+                <div class="mock-bar w70"></div>
+                <div class="mock-bar accent" style="background:rgba(200,180,100,0.8);"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-overlay">
+            <a href="https://wa.me/5511994878379?text=Ol%C3%A1!%20Vi%20o%20projeto%20do%20advogado%20no%20portf%C3%B3lio%20e%20quero%20um%20site%20assim%20pro%20meu%20escrit%C3%B3rio!%20⚖️" class="portfolio-overlay-btn" style="text-decoration:none;display:inline-block;">💬 Quero um pro meu escritório →</a>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div>
+            <div class="portfolio-name">Dr. Renato Advocacia</div>
+            <div class="portfolio-type">Escritório de advocacia</div>
+          </div>
+          <div class="portfolio-tag">Site institucional</div>
+        </div>
+      </div>
+
+      <!-- Academia -->
+      <div class="portfolio-card">
+        <div class="portfolio-thumb thumb-academia">
+          <div class="thumb-inner">
+            <div class="mock-site">
+              <div class="mock-nav-bar">
+                <div class="mock-dot red"></div>
+                <div class="mock-dot yellow"></div>
+                <div class="mock-dot green"></div>
+              </div>
+              <div class="mock-content">
+                <div class="mock-bar w100" style="height:14px;background:rgba(255,92,0,0.9);width:65%;border-radius:4px;margin-bottom:10px;"></div>
+                <div class="mock-bar w100"></div>
+                <div class="mock-bar w50"></div>
+                <div class="mock-bar accent"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-overlay">
+            <a href="https://wa.me/5511994878379?text=Ol%C3%A1!%20Vi%20o%20projeto%20da%20academia%20no%20portf%C3%B3lio%20e%20quero%20um%20site%20assim%20pra%20minha%20academia!%20💪" class="portfolio-overlay-btn" style="text-decoration:none;display:inline-block;">💬 Quero um pra minha academia →</a>
+          </div>
+        </div>
+        <div class="portfolio-meta">
+          <div>
+            <div class="portfolio-name">Force Gym</div>
+            <div class="portfolio-type">Academia e personal trainer</div>
+          </div>
+          <div class="portfolio-tag">Landing page</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="por-que-nos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Por que a Dispara Web</div>
+      <h2 class="section-title">Não somos uma agência.<br><span class="grad-text">Somos seu parceiro de crescimento.</span></h2>
+      <p class="section-sub">A diferença entre uma empresa com site e uma empresa que vende com seu site.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-list reveal reveal-delay-1">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-text-title">Aparência que gera credibilidade</div>
+            <div class="why-text-desc">Clientes julgam pela aparência antes de ler uma palavra. Um site premium transmite confiança antes mesmo do contato.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-text-title">Estratégia por trás de cada pixel</div>
+            <div class="why-text-desc">Cada botão, cada cor, cada headline é posicionado para conduzir o visitante até o contato ou a compra.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-text-title">Atendimento rápido e transparente</div>
+            <div class="why-text-desc">Nada de sumir após fechar contrato. Você acompanha cada etapa e nós entregamos no prazo combinado.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <div class="why-text-title">Visual que diferencia da concorrência</div>
+            <div class="why-text-desc">Enquanto seus concorrentes têm um site qualquer, você terá uma presença digital que impõe respeito.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">05</div>
+          <div>
+            <div class="why-text-title">Investimento que se paga</div>
+            <div class="why-text-desc">Um único cliente captado pelo seu novo site já justifica o investimento. E o site continua vendendo 24/7.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual reveal reveal-delay-2">
+        <div class="why-card-main">
+          <div class="why-card-glow"></div>
+          <div class="why-metrics">
+            <div class="why-metric">
+              <div class="why-metric-num">+<span class="accent">3</span>x</div>
+              <div class="why-metric-label">Mais leads qualificados</div>
+            </div>
+            <div class="why-metric">
+              <div class="why-metric-num"><span class="accent">98</span>%</div>
+              <div class="why-metric-label">Taxa de satisfação</div>
+            </div>
+            <div class="why-metric">
+              <div class="why-metric-num"><span class="accent">7</span>d</div>
+              <div class="why-metric-label">Prazo de entrega</div>
+            </div>
+            <div class="why-metric">
+              <div class="why-metric-num">+<span class="accent">120</span></div>
+              <div class="why-metric-label">Projetos entregues</div>
+            </div>
+          </div>
+
+          <div class="why-bar-wrap" style="margin-top:32px;">
+            <div class="why-bar-label">
+              <span>Taxa de conversão média</span>
+              <span>+340%</span>
+            </div>
+            <div class="why-bar-track">
+              <div class="why-bar-fill" id="bar1" style="width:88%;"></div>
+            </div>
+            <div class="why-bar-label">
+              <span>Satisfação dos clientes</span>
+              <span>98%</span>
+            </div>
+            <div class="why-bar-track">
+              <div class="why-bar-fill" id="bar2" style="width:98%;"></div>
+            </div>
+            <div class="why-bar-label">
+              <span>Projetos entregues no prazo</span>
+              <span>100%</span>
+            </div>
+            <div class="why-bar-track">
+              <div class="why-bar-fill" id="bar3" style="width:100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANDING PAGE SECTION -->
+<section class="lp-section">
+  <div class="container">
+    <div class="lp-grid">
+      <div class="reveal">
+        <div class="section-label">Landing Pages</div>
+        <h2 class="section-title">Páginas que<br><span class="grad-text">transformam cliques<br>em clientes.</span></h2>
+        <p class="section-sub" style="margin-bottom:0;">Não basta atrair tráfego. O que separa uma empresa que cresce de uma que estagna é a capacidade de converter visitas em contatos reais.</p>
+
+        <div class="lp-features">
+          <div class="lp-feature">
+            <div class="lp-feature-icon">🎯</div>
+            <div>
+              <div class="lp-feature-title">Estrutura persuasiva comprovada</div>
+              <div class="lp-feature-desc">Baseada em psicologia do consumidor e copywriting de alta performance para guiar o visitante até a ação.</div>
+            </div>
+          </div>
+          <div class="lp-feature">
+            <div class="lp-feature-icon">📊</div>
+            <div>
+              <div class="lp-feature-title">Formulários estratégicos</div>
+              <div class="lp-feature-desc">Captação de leads integrada com as melhores ferramentas do mercado. Cada dado coletado com propósito.</div>
+            </div>
+          </div>
+          <div class="lp-feature">
+            <div class="lp-feature-icon">💬</div>
+            <div>
+              <div class="lp-feature-title">Integração direta com WhatsApp</div>
+              <div class="lp-feature-desc">Botão estratégico que leva o visitante direto para o seu atendimento com mensagem personalizada.</div>
+            </div>
+          </div>
+          <div class="lp-feature">
+            <div class="lp-feature-icon">📱</div>
+            <div>
+              <div class="lp-feature-title">Mobile first, sempre</div>
+              <div class="lp-feature-desc">+70% do tráfego vem de celular. Suas landing pages são perfeitas em qualquer tela.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-mockup reveal reveal-delay-2">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-lp-hero">
+              <div class="phone-lp-glow"></div>
+              <div style="position:relative;z-index:2;">
+                <div class="phone-lp-badge">Oferta exclusiva</div>
+                <div class="phone-lp-h">Agende sua consulta gratuita</div>
+                <div class="phone-lp-sub">Fale com um especialista agora e descubra como podemos transformar sua presença digital.</div>
+                <div class="phone-lp-cta">
+                  <div class="phone-btn orange">Quero meu site</div>
+                  <div class="phone-btn ghost">Ver portfólio</div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-lp-body">
+              <div class="phone-body-card">
+                <div class="phone-body-label">Receba um orçamento gratuito</div>
+                <div class="phone-input"></div>
+                <div class="phone-input"></div>
+                <div class="phone-submit">Solicitar orçamento →</div>
+              </div>
+              <div class="phone-wa-btn">
+                <span class="wa-icon">💬</span>
+                Falar pelo WhatsApp agora
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-label">Depoimentos</div>
+      <h2 class="section-title">O que nossos clientes<br><span class="grad-text">dizem sobre nós.</span></h2>
+    </div>
+
+    <div class="test-grid reveal reveal-delay-1">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Desde que o site ficou pronto, o número de clientes novos triplicou. O pessoal da Dispara Web entendeu exatamente o que eu precisava. Profissionalismo do início ao fim."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #FF5C00, #FF9A4D);">MC</div>
+          <div>
+            <div class="test-name">Marcos Carvalho</div>
+            <div class="test-company">MC Contabilidade · São Paulo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Minha clínica parecia amadora antes. Agora pacientes chegam dizendo que parecemos uma das melhores da cidade. O retorno foi imediato. Valeu cada centavo investido."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #1A6DCC, #4DA6FF);">DS</div>
+          <div>
+            <div class="test-name">Dra. Sabrina Almeida</div>
+            <div class="test-company">Clínica Vida Plena · Campinas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Tinha medo de investir em site e não ter retorno. Mas em menos de 30 dias o site já gerou mais clientes do que eu tinha em 3 meses. Entrega rápida e resultado real."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #2E7D32, #66BB6A);">RF</div>
+          <div>
+            <div class="test-name">Ricardo Ferreira</div>
+            <div class="test-company">Baron Barber Shop · Rio de Janeiro</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"O site ficou absurdamente bonito e profissional. Meus concorrentes ainda têm aqueles sites de 2010 e eu tenho isso. A diferença é visível e os clientes percebem imediatamente."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #7B1FA2, #BA68C8);">AL</div>
+          <div>
+            <div class="test-name">Ana Lucia Matos</div>
+            <div class="test-company">Modera Store · Belo Horizonte</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Rápidos, competentes e honestos. Não enrolam, não somem. Entregaram o site no prazo, com tudo funcionando perfeitamente. Recomendo sem hesitar para qualquer empresário."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #0D47A1, #42A5F5);">PT</div>
+          <div>
+            <div class="test-name">Paulo Teixeira</div>
+            <div class="test-company">Teixeira Advocacia · Curitiba</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"Minha academia estava perdendo alunos para a concorrência. Depois do novo site, as matrículas aumentaram 60%. O design passou tanta energia e motivação que as pessoas se inscrevem na hora."</div>
+        <div class="test-author">
+          <div class="test-avatar" style="background: linear-gradient(135deg, #FF5C00, #FF9A4D);">JN</div>
+          <div>
+            <div class="test-name">Jorge Nunes</div>
+            <div class="test-company">Force Gym · Santos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-bar reveal reveal-delay-2">
+      <div class="proof-item">
+        <div class="proof-num">+<span class="orange">120</span></div>
+        <div class="proof-label">Projetos entregues</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num"><span class="orange">98</span>%</div>
+        <div class="proof-label">Taxa de satisfação</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num">+<span class="orange">40</span></div>
+        <div class="proof-label">Empresas atendidas</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num"><span class="orange">5.0</span></div>
+        <div class="proof-label">Avaliação média ★★★★★</div>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <div class="proof-num"><span class="orange">7</span>d</div>
+        <div class="proof-label">Prazo médio de entrega</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contato">
+  <div class="cta-glow-1"></div>
+  <div class="cta-glow-2"></div>
+  <div style="position:relative;z-index:2;" class="reveal">
+    <div class="cta-badge">
+      <span>💡</span>
+      Vagas limitadas este mês
+    </div>
+    <h2>Seu concorrente já parece<br><span class="grad-text">profissional.</span> E você?</h2>
+    <p class="cta-sub">Cada dia sem um site profissional é um dia em que seus clientes potenciais escolhem outra empresa. Não deixe isso acontecer mais.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/5511994878379" class="btn-orange">
+        💬 Quero meu site profissional
+      </a>
+      <a href="#portfolio" class="btn-ghost">
+        Ver projetos
+      </a>
+    </div>
+    <div class="cta-trust">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Orçamento 100% gratuito
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Sem compromisso
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Resposta em até 2h
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Entrega em 7–14 dias
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">
+        <img src="logo.png" alt="Dispara Web" style="height:56px;width:auto;filter:brightness(0) invert(1);opacity:0.85;" />
+      </a>
+      <p class="footer-desc">Agência digital especializada em sites profissionais, landing pages de alta conversão e identidade digital premium para empresas brasileiras.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/dispara.web/" target="_blank" class="social-btn" title="Instagram">📸</a>
+        <a href="https://wa.me/5511994878379" class="social-btn" title="WhatsApp">💬</a>
+        <a href="#" class="social-btn" title="LinkedIn">💼</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Serviços</div>
+      <ul class="footer-links">
+        <li><a href="#">Sites institucionais</a></li>
+        <li><a href="#">Landing pages</a></li>
+        <li><a href="#">Lojas virtuais</a></li>
+        <li><a href="#">Sites para clínicas</a></li>
+        <li><a href="#">Sites para advogados</a></li>
+        <li><a href="#">Redesign de sites</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Empresa</div>
+      <ul class="footer-links">
+        <li><a href="#">Portfólio</a></li>
+        <li><a href="#">Depoimentos</a></li>
+        <li><a href="#">Processo de trabalho</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Perguntas frequentes</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Contato</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/5511994878379">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/dispara.web/" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Dispara Web. Todos os direitos reservados.</div>
+    <div class="footer-badge">
+      <span>⚡</span>
+      Feito com excelência no Brasil
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── PARTICLES ──
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 70; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 1.8 + 0.3,
+      dx: (Math.random() - 0.5) * 0.2,
+      dy: (Math.random() - 0.5) * 0.2,
+      alpha: Math.random() * 0.35 + 0.05,
+      orange: Math.random() > 0.82,
+      pulse: Math.random() * Math.PI * 2
+    });
+  }
+
+  function drawParticles(ts) {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.pulse += 0.008;
+      const pulsedAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.orange
+        ? `rgba(255,92,0,${pulsedAlpha})`
+        : `rgba(180,180,180,${pulsedAlpha * 0.45})`;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0 || p.x > W) p.dx *= -1;
+      if (p.y < 0 || p.y > H) p.dy *= -1;
+    });
+
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(180,180,180,${0.07 * (1 - dist / 130)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawParticles);
+  }
+  requestAnimationFrame(drawParticles);
+
+  // ── SCROLL NAV ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── INTERSECTION OBSERVER ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── PARALLAX (lerp smooth) ──
+  let lastSY = 0;
+  let currentParallax = 0;
+  function smoothParallax() {
+    lastSY = window.scrollY;
+    currentParallax += (lastSY - currentParallax) * 0.08;
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent && lastSY < window.innerHeight) {
+      heroContent.style.transform = `translateY(${currentParallax * 0.12}px)`;
+    }
+    requestAnimationFrame(smoothParallax);
+  }
+  smoothParallax();
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── COUNTER ANIMATION ──
+  function animateCounter(el, end, suffix = '', prefix = '') {
+    let start = 0;
+    const dur = 1800;
+    const startTime = performance.now();
+    function step(now) {
+      const progress = Math.min((now - startTime) / dur, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = prefix + Math.floor(eased * end) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const statNumbers = document.querySelectorAll('.stat-number');
+  const proofNums = document.querySelectorAll('.proof-num');
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        counterObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  // ── CYCLING HERO WORDS ──
+  const words = ['vende por você.', 'gera clientes.', 'impõe respeito.'];
+  let wordIdx = 0;
+  const cyclingEl = document.getElementById('cycling-word');
+
+  function animateWord(el, text) {
+    el.style.transition = 'opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    setTimeout(() => {
+      el.textContent = text;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      });
+    }, 460);
+  }
+
+  if (cyclingEl) {
+    cyclingEl.style.display = 'inline-block';
+    animateWord(cyclingEl, words[0]);
+    setInterval(() => {
+      cyclingEl.style.transition = 'opacity 0.38s cubic-bezier(0.55, 0, 1, 0.45), transform 0.38s cubic-bezier(0.55, 0, 1, 0.45)';
+      cyclingEl.style.opacity = '0';
+      cyclingEl.style.transform = 'translateY(-20px)';
+      setTimeout(() => {
+        wordIdx = (wordIdx + 1) % words.length;
+        cyclingEl.textContent = words[wordIdx];
+        cyclingEl.style.transition = 'none';
+        cyclingEl.style.transform = 'translateY(22px)';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cyclingEl.style.transition = 'opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            cyclingEl.style.opacity = '1';
+            cyclingEl.style.transform = 'translateY(0)';
+          });
+        });
+      }, 400);
+    }, 3200);
+  }
+
+  // ── ANIMATED SECTION TITLE CHARS ──
+  function splitChars(el) {
+    if (!el || el.dataset.split) return;
+    el.dataset.split = 'true';
+    const html = el.innerHTML;
+    // Only split text nodes, preserve HTML tags (spans, br, etc.)
+    el.childNodes.forEach(node => {
+      if (node.nodeType === 3) {
+        const chars = node.textContent.split('');
+        const frag = document.createDocumentFragment();
+        chars.forEach((c, i) => {
+          const span = document.createElement('span');
+          span.textContent = c === ' ' ? '\u00A0' : c;
+          span.style.display = 'inline-block';
+          span.style.opacity = '0';
+          span.style.transform = 'translateY(18px)';
+          span.style.transition = `opacity 0.4s ease ${i * 0.018}s, transform 0.4s ease ${i * 0.018}s`;
+          frag.appendChild(span);
+        });
+        node.replaceWith(frag);
+      }
+    });
+  }
+
+  const titleObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('span[style*="opacity: 0"]').forEach(s => {
+          s.style.opacity = '1';
+          s.style.transform = 'translateY(0)';
+        });
+        titleObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.section-title').forEach(el => {
+    splitChars(el);
+    titleObserver.observe(el);
+  });
+
+  // ── COUNTER ANIMATION ON SCROLL ──
+  function runCounter(el, target, suffix, prefix) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = 'true';
+    const dur = 1800;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.innerHTML = prefix + Math.floor(eased * target) + '<span>' + suffix + '</span>';
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const numObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const text = el.textContent.trim();
+      if (text.includes('120')) runCounter(el, 120, '.', '+');
+      else if (text.includes('98')) runCounter(el, 98, '%', '');
+      else if (text.includes('40')) runCounter(el, 40, '.', '+');
+      numObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-number').forEach(el => numObserver.observe(el));
+
+  // ── PROOF BAR COUNTERS ──
+  const proofObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.proof-num').forEach(el => {
+        if (el.dataset.counted) return;
+        el.dataset.counted = 'true';
+        const orig = el.innerHTML;
+        const num = parseInt(el.textContent.replace(/\D/g,''));
+        const dur = 1600;
+        const start = performance.now();
+        const inner = el.querySelector('.orange') ? 'orange' : '';
+        function step(now) {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.floor(eased * num);
+          if (inner) {
+            el.innerHTML = el.innerHTML.replace(/\d+/, val);
+          } else {
+            el.innerHTML = orig.replace(/\d+\.?\d*/, val + (orig.includes('.') && !orig.includes('%') ? '' : ''));
+          }
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      proofObserver.unobserve(e.target);
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('.proof-bar').forEach(el => proofObserver.observe(el));
+
+  // ── WHY BARS ANIMATE ──
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.why-bar-fill').forEach(bar => {
+        const target = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => { bar.style.width = target; }, 200);
+      });
+      barObserver.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.why-card-main').forEach(el => barObserver.observe(el));
+
+</script>
+</body>
+</html>
